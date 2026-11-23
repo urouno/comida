@@ -1,9 +1,9 @@
-/* Alimentación · service worker
+/* Buen Plato · service worker
    Guarda la app en el teléfono para que abra sin internet.
    Si cambias index.html, súbele el número a VERSION para que
    el teléfono se traiga la versión nueva. */
 
-const VERSION = 'alimentacion-v4';
+const VERSION = 'buenplato-v5';
 const ARCHIVOS = [
   './',
   './index.html',
