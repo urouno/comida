@@ -63,14 +63,14 @@ header{position:sticky;top:0;z-index:30;background:rgba(246,248,251,.86);
 .logo svg{width:30px;height:30px}
 .marca-app b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--verde-i);line-height:1.1}
 .marca-app span{display:block;font-size:12px;font-weight:600;color:var(--suave);line-height:1.2}
-.volver-cab{width:40px;height:40px;border-radius:50%;border:0;background:var(--tarjeta);box-shadow:var(--sombra);
+.volver-cab{width:44px;height:44px;border-radius:50%;border:0;background:var(--tarjeta);box-shadow:var(--sombra);
   display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--texto);flex:none}
 .racha{display:flex;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:999px;
   background:var(--naranja-t);color:var(--naranja-i);font-size:13px;font-weight:700;flex:none}
 .racha svg{width:16px;height:16px;stroke:var(--naranja)}
 .sin-subir{min-height:44px;padding:0 12px;border:0;border-radius:999px;background:var(--naranja-t);color:var(--naranja-i);font:600 13px/1.2 var(--tipo);cursor:pointer}
 .sin-subir:not([hidden])~.racha{display:none}
-.ajustes{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;flex:none;position:relative;
+.ajustes{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;flex:none;position:relative;
   background:var(--tarjeta);box-shadow:var(--sombra);display:flex;align-items:center;justify-content:center;color:var(--suave)}
 .ajustes:active,.volver-cab:active{transform:scale(.96)}
 .punto{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;border:2px solid var(--fondo)}
@@ -177,7 +177,7 @@ main.con-barra{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
 .btn.suave{background:var(--verde-t);color:var(--verde-i)}
 .btn.suave:active{background:#A7F3D0}
 .btn.gris{background:var(--hundido);color:var(--texto);font-weight:600}
-.btn.naranja{background:var(--naranja-t);color:var(--naranja)}
+.btn.naranja{background:var(--naranja-t);color:var(--naranja-i)}
 .btn.peligro{background:none;color:var(--alerta);font-weight:600;min-height:44px}
 .btn+.btn{margin-top:8px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:var(--e1);margin-top:12px}
@@ -211,7 +211,7 @@ main.con-barra{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
 .puntos-m i{width:7px;height:7px;border-radius:50%}
 .marca{flex:none;border:0;cursor:pointer;font-family:var(--tipo);display:flex;align-items:center;justify-content:center;gap:5px}
 .marca svg{width:16px;height:16px;stroke-width:2.6}
-.marca.pend{height:38px;padding:0 14px;border-radius:999px;background:var(--verde-i);color:#fff;font-size:13px;font-weight:700}
+.marca.pend{height:44px;padding:0 14px;border-radius:999px;background:var(--verde-i);color:#fff;font-size:13px;font-weight:700}
 .marca.hecho{width:38px;height:38px;border-radius:50%;background:var(--verde-t);color:var(--verde-i)}
 .renglon.comido .r-txt b{color:var(--texto)}
 .renglon:not(.comido) .r-txt b{color:var(--texto)}
@@ -253,7 +253,7 @@ main.con-barra{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--hundido2);padding:4px;
   border-radius:999px;margin-bottom:12px}
 .seg button{border:0;border-radius:999px;background:none;cursor:pointer;padding:0 8px;display:flex;align-items:center;
-  justify-content:center;gap:6px;font-family:var(--tipo);font-size:14px;font-weight:600;color:var(--suave);min-height:42px}
+  justify-content:center;gap:6px;font-family:var(--tipo);font-size:14px;font-weight:600;color:var(--suave);min-height:44px}
 .seg button em{font-style:normal;font-size:12px;font-weight:700;background:rgba(100,116,139,.14);border-radius:999px;padding:2px 8px}
 .seg button[aria-selected=true]{background:var(--tarjeta);color:var(--verde-i);box-shadow:var(--sombra)}
 .seg button[aria-selected=true] em{background:var(--verde-t);color:var(--verde-i)}
@@ -371,7 +371,7 @@ main.con-barra{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
 .porcion-sel{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--hundido);border-radius:999px;padding:4px}
 .porcion-sel button{border:0;background:none;border-radius:999px;font-family:var(--tipo);font-size:15px;font-weight:700;
   color:var(--suave);cursor:pointer;min-height:40px}
-.porcion-sel button[aria-selected=true]{background:var(--tarjeta);color:var(--verde-i);box-shadow:var(--sombra)}
+.porcion-sel button[aria-pressed=true]{background:var(--tarjeta);color:var(--verde-i);box-shadow:var(--sombra)}
 .desglose{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--e1);margin-top:var(--e1)}
 .desglose div{border-radius:var(--r1);padding:10px 6px;text-align:center}
 .desglose div:nth-child(1){background:var(--prot-t);color:var(--prot-i)}
@@ -452,17 +452,17 @@ main.con-barra{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
 .objetivo .ob-t b{display:block;font-size:15px;font-weight:700;color:var(--texto);margin-top:2px}
 .objetivo .ob-t b.alto{color:var(--alerta)}
 .objetivo label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--suave)}
-.objetivo input{width:84px;min-height:42px;padding:0 8px;border:0;border-radius:999px;background:var(--tarjeta);
+.objetivo input{width:84px;min-height:44px;padding:0 8px;border:0;border-radius:999px;background:var(--tarjeta);
   box-shadow:var(--sombra);font-family:var(--tipo);font-size:16px;font-weight:700;text-align:center;color:var(--texto);-webkit-appearance:none;outline:0}
 .objetivo input:focus{box-shadow:0 0 0 2px var(--verde)}
 .ing-card{background:var(--tarjeta);border-radius:var(--r2);padding:12px;margin-bottom:10px;box-shadow:var(--sombra);border:var(--borde-t)}
 .ing-f1{display:flex;align-items:flex-start;gap:12px}
 .ing-av{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
 .ing-av svg{width:22px;height:22px}
-.ing-nm{flex:1;min-width:0;border:0;background:none;text-align:left;cursor:pointer;font-family:var(--tipo);color:var(--texto);padding:0}
+.ing-nm{flex:1;min-width:0;border:0;background:none;text-align:left;cursor:pointer;font-family:var(--tipo);color:var(--texto);padding:0;min-height:44px}
 .ing-nm b{display:block;font-size:15px;font-weight:700;line-height:1.3}
 .ing-nm .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-top:4px}
-.ing-acc{display:flex;gap:4px;flex:none}
+.ing-acc{display:flex;gap:8px;flex:none}
 .ing-acc button{width:36px;height:36px;border-radius:50%;border:0;background:var(--hundido);cursor:pointer;color:var(--suave);
   display:flex;align-items:center;justify-content:center}
 .ing-acc button svg{width:17px;height:17px}
@@ -576,7 +576,7 @@ main.con-barra{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
 .lc-cuerpo p{font-size:14px;color:var(--suave);line-height:1.6;margin-bottom:10px}
 .lc-cuerpo p b{color:var(--texto);font-weight:700}
 .barra-plato{display:flex;height:34px;border-radius:999px;overflow:hidden;margin:4px 0 12px;font-size:12px;font-weight:700}
-.barra-plato div{display:flex;align-items:center;justify-content:center;color:#fff}
+.barra-plato div{display:flex;align-items:center;justify-content:center;color:var(--texto)}
 .lista-n{list-style:none;counter-reset:n}
 .lista-n li{display:flex;gap:12px;padding:12px;border-radius:var(--r2);background:var(--hundido);margin-bottom:8px;font-size:13px;line-height:1.5;color:var(--suave)}
 .lista-n li b{display:block;color:var(--texto);font-size:14px;margin-bottom:2px}
@@ -621,7 +621,25 @@ nav button.centro svg{width:24px;height:24px}
 #aviso button{flex:none;min-height:44px;padding:0 12px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 body.con-barra #aviso{bottom:calc(220px + env(safe-area-inset-bottom))}
 
+/* ---------- para el dedo ----------
+   44 px de área aunque el dibujo sea más chico: el botón se ve igual y acepta el toque alrededor */
+.circ,.fecha,.dpil,.h-cerrar,.h-atras,.c-add.discreto,.chips button,.porcion-sel button,.ing-acc button,.cant button,.pildora button,.ing .quitar-x,.marca.hecho{position:relative}
+.circ::after,.fecha::after,.dpil::after,.h-cerrar::after,.h-atras::after,.c-add.discreto::after,.chips button::after,.porcion-sel button::after,
+.ing-acc button::after,.cant button::after,.pildora button::after,.ing .quitar-x::after,.marca.hecho::after,.partes .cuerpo::after{content:"";position:absolute;inset:-4px}
+.circ::after{inset:-2px}
+.fecha::after,.porcion-sel button::after{inset:-2px 0}
+.dpil::after{inset:0 -2px}
+.chips button::after{inset:-2px 0 -4px}
+.cant button:first-child::after{inset:-6px -2px -6px -10px}
+.cant button:last-child::after{inset:-6px -10px -6px -2px}
+.cant input{min-height:44px;margin:-6px 0}
+.marca.hecho::after{inset:-3px}
+.pildora button::after{inset:-8px}
+.ing .quitar-x::after{inset:-5px}
+.partes li{position:relative}.partes .cuerpo::after{inset:0}  /* también «Cambiar», que no respondía */
+
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+#h-tit:focus,main:focus,.sin-anillo:focus-visible{outline:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (min-width:520px){body{padding:0}}
 </style>
@@ -640,7 +658,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
   <button class="ajustes" id="b-ajustes" aria-label="Ajustes"><span id="ico-ajustes"></span><span class="punto no" id="punto"></span></button>
 </header>
 
-<main>
+<main tabindex="-1">
   <section class="vista on" id="v-dia">
     <div class="tarjeta semana-t">
       <div class="sem-cab">
@@ -686,7 +704,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 <nav role="tablist" id="nav"></nav>
 </div>
 
-<div class="hoja" id="hoja">
+<div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="h-tit">
   <div class="velo"></div>
   <div class="panel">
     <div class="tirador"><div class="asa"></div></div>
@@ -1094,11 +1112,15 @@ function normFav(f){
   o.kcal=num(o.kcal);o.proteina=num(o.proteina);o.carbos=num(o.carbos);o.grasas=num(o.grasas);
   return o;
 }
+/* si estás escribiendo en la pantalla (Súper, Armar…), no se repinta: se borraría lo escrito */
+const escribiendo=()=>[...document.querySelectorAll('.vista.on input')]
+  .some(e=>e===document.activeElement||(/^(s-add|ex-in)$/.test(e.id)&&e.value));
+let otraVez=false;   /* cambiaste algo mientras se sincronizaba */
 async function sincronizar(forzar){
-  if(!URL_BD||sincronizando) {punto();return ''}
+  if(!URL_BD||sincronizando){if(sincronizando) otraVez=true; punto(); return ''}
   if(!navigator.onLine){fallo('Sin internet');return 'Sin internet'}
-  sincronizando=true; punto();
-  let mal='';
+  sincronizando=true; otraVez=false; punto();
+  let mal=''; const habia=COLA.length;
   try{
     if(COLA.length){
       const lote=COLA.slice(0,80);
@@ -1114,35 +1136,40 @@ async function sincronizar(forzar){
       const res=await fetch(URL_BD+'?action=bootstrap',{redirect:'follow'});
       const j=await res.json();
       if(j.ok){
+        /* lo que cambiaste y todavía no se sube manda sobre lo que conteste la hoja.
+           Sin esto, al abrir la app reaparecía lo que acababas de quitar y se regresaban tu peso y tus datos */
         const pend={}; COLA.forEach(o=>pend[o.uid]=1);
         /* la hoja manda, pero solo si ya trae el catálogo con macros */
         if(j.alimentos&&j.alimentos.length&&j.alimentos[0].carbos!==undefined) E.alimentos=j.alimentos;
         if(j.perfil&&Object.keys(j.perfil).length){
           const antes=E.perfil;
           E.perfil={...META_DEF,...j.perfil};
-          /* si la hoja todavía no tiene estos datos, se quedan los del teléfono */
-          ['excluidos','peso_inicial'].forEach(k=>{
-            if((E.perfil[k]===undefined||E.perfil[k]==='')&&antes[k]!==undefined&&!pend['perfil-'+k])
-              E.perfil[k]=antes[k];
+          Object.keys(antes).forEach(k=>{
             if(pend['perfil-'+k]) E.perfil[k]=antes[k];
+            /* si la hoja todavía no tiene estos datos, se quedan los del teléfono */
+            else if((k==='excluidos'||k==='peso_inicial')&&(E.perfil[k]===undefined||E.perfil[k]==='')) E.perfil[k]=antes[k];
           });
         }
-        if(j.peso&&j.peso.length) E.peso=j.peso;
+        if(j.peso&&j.peso.length){
+          const mio=r=>pend['peso-'+String(r.fecha).slice(0,10)];
+          E.peso=j.peso.filter(r=>!mio(r)).concat(E.peso.filter(mio));}
         /* mezcla por uid: una respuesta vacía nunca borra lo del teléfono */
         const mezclar=(local,serv,norm)=>{
           const m=new Map();
           (local||[]).forEach(r=>m.set(r.uid,r));
-          (serv||[]).forEach(r=>m.set(r.uid,norm(r)));
-          (local||[]).filter(r=>pend[r.uid]).forEach(r=>m.set(r.uid,r));
+          (serv||[]).forEach(r=>{if(!pend[r.uid]) m.set(r.uid,norm(r))});
           return Array.from(m.values());};
         E.registro=mezclar(E.registro,j.registro,normReg).filter(r=>r.estado!=='borrado');
         E.favoritos=mezclar(E.favoritos,j.favoritos,normFav);
         LS.set('ultima',Date.now());
       }
     }
-    guardar(); pintar();
+    guardar(); if(!escribiendo()) pintar();
   }catch(e){ mal='No se pudo conectar con tu hoja' }
-  sincronizando=false; fallo(mal); return mal;
+  sincronizando=false; fallo(mal);
+  /* lo que cambiaste entretanto, o lo que no cupo en la primera tanda, se sube enseguida; si no avanzó, no insiste */
+  if(!mal&&COLA.length&&(otraVez||COLA.length<habia)) return sincronizar();
+  return mal;
 }
 /* recuerda la última falla para decirla en la cabecera y en Ajustes; los cambios siguen en la cola */
 function fallo(txt){
@@ -1569,7 +1596,7 @@ function pintarArmar(){
     +'<div class="grupos">'+G.map(g=>'<button data-grupo-arm="'+g[0]+'" aria-selected="'+(ARM.grupo===g[0])+'">'
       +'<span class="g-ico" style="background:'+COL[g[0]][1]+';color:'+COL[g[0]][2]+'">'+ico(ICO_FAM[g[0]])+'</span>'
       +'<span><b>'+g[1]+'</b><span>'+g[2]+'</span></span></button>').join('')+'</div>'
-    +'<div class="buscar blanco">'+ICO_LUPA+'<input id="arm-q" placeholder="Buscar alimento (ej. pollo, arroz)" value="'+esc(ARM.q)
+    +'<div class="buscar blanco">'+ICO_LUPA+'<input id="arm-q" aria-label="Buscar alimento" placeholder="Buscar alimento (ej. pollo, arroz)" value="'+esc(ARM.q)
     +'" autocomplete="off" autocorrect="off"></div><div id="arm-res">'+armResultados()+'</div>'
     +'<button class="btn texto" data-ir="alimentos" style="margin-top:8px">'+ico('lista')+'Ver el catálogo completo</button></div>';
   c+='<p class="instruccion" style="margin:var(--e2) 4px 0">Los valores son estimaciones de tablas estándar. '
@@ -1646,7 +1673,7 @@ function pintarAlimentos(){
       +'<p class="instruccion" style="margin:0 4px var(--e2)">Lo que pongas aquí no te lo vuelvo a sugerir: '
       +'ni para completar un plato, ni como cambio, ni en la despensa del súper. Basta una palabra: '
       +'<b>mayonesa</b> deja fuera todo lo que la lleve.</p>'
-      +'<div class="agregar-fila"><input id="ex-in" placeholder="hígado, champiñón…" autocomplete="off" autocorrect="off">'
+      +'<div class="agregar-fila"><input id="ex-in" aria-label="Alimento o ingrediente que no te gusta" placeholder="hígado, champiñón…" autocomplete="off" autocorrect="off">'
       +'<button class="btn" id="ex-add">Agregar</button></div>'
       +(ex.length
         ? '<div class="pildoras">'+ex.map(x=>'<span class="pildora">'+esc(may(x))
@@ -1662,7 +1689,7 @@ function pintarAlimentos(){
   if(q) L=L.filter(a=>sinAcento(a.nombre).indexOf(sinAcento(q))>=0
                    ||sinAcento(a.ingredientes||'').indexOf(sinAcento(q))>=0);
   document.getElementById('alimentos').innerHTML=seg
-    +'<div class="buscar blanco">'+ICO_LUPA+'<input id="q-al" placeholder="Buscar alimento o ingrediente" '
+    +'<div class="buscar blanco">'+ICO_LUPA+'<input id="q-al" aria-label="Buscar alimento o ingrediente" placeholder="Buscar alimento o ingrediente" '
     +'value="'+esc(textoAl)+'" autocomplete="off" autocorrect="off"></div>'
     +'<div class="chips">'+GRUPOS.map(x=>
       '<button data-grupo="'+x[0]+'" aria-selected="'+(filtroAl===x[0])+'">'+x[1]+'</button>').join('')+'</div>'
@@ -1763,7 +1790,7 @@ function pintarSuper(){
     .map(x=>'<button data-panel="'+x[0]+'" aria-selected="'+(panelSuper===x[0])+'">'+x[1]+' <em class="num">'+x[2]+'</em></button>')
     .join('')+'</div>';
   if(panelSuper==='comprar'){
-    c+='<div class="agregar-fila"><input id="s-add" placeholder="Añadir algo más a la lista…" autocomplete="off">'
+    c+='<div class="agregar-fila"><input id="s-add" aria-label="Agregar algo a la lista" placeholder="Añadir algo más a la lista…" autocomplete="off">'
       +'<button class="btn" id="s-add-b" aria-label="Agregar">'+ico('mas')+'</button></div>';
     if(!L.length){
       c+='<div class="tarjeta vacio"><span class="v-ico">'+ico('canasta')+'</span><b>Nada que comprar todavía</b>'
@@ -1871,7 +1898,7 @@ function pintarGuia(){
     +'<div class="ga-t"><b>Tu avance</b><span class="num" id="g-cuenta">'+leidas+' de '+L.length+' lecciones leídas</span></div>'
     +'<div class="ga-b"><i id="g-barra" style="width:'+(leidas/L.length*100)+'%"></i></div>'
     +'<em class="num" id="g-pct">'+Math.round(leidas/L.length*100)+'%</em></div>'
-    +'<div class="buscar blanco">'+ICO_LUPA+'<input id="g-q" placeholder="Buscar: proteína, avena, cintura…" value="'
+    +'<div class="buscar blanco">'+ICO_LUPA+'<input id="g-q" aria-label="Buscar en la guía" placeholder="Buscar: proteína, avena, cintura…" value="'
     +esc(textoGuia)+'" autocomplete="off" autocorrect="off"></div>'
     +'<div class="chips">'+CATS_G.map(x=>'<button data-cat-g="'+x[0]+'" aria-selected="'+(filtroGuia===x[0])+'">'+x[1]+'</button>').join('')+'</div>'
     +'<div id="g-lista">'+listaGuia()+'</div>';
@@ -1899,15 +1926,45 @@ function listaGuia(){
 const hoja=document.getElementById('hoja');
 let H={modo:null};
 
-const panelHoja=hoja.querySelector('.panel');
+const panelHoja=hoja.querySelector('.panel'), fondo=document.querySelector('.app');
+
+/* ---------- foco: para usar la app con teclado o con lector de pantalla ----------
+   Al abrir, el foco pasa al título y lo de atrás no se alcanza; al cerrar, regresa al botón que la abrió.
+   La pantalla se vuelve a pintar completa, así que un botón se recuerda por sus datos y no por el elemento. */
+let teclado=false, toco=null, abrio='';
+addEventListener('keydown',function(e){
+  if(/^(Tab|Enter|Escape| )$/.test(e.key)) teclado=true;
+  if(e.key==='Escape'&&hoja.classList.contains('on')){e.preventDefault();cerrarHoja()}
+},true);
+addEventListener('pointerdown',function(){teclado=false},true);
+addEventListener('click',function(e){toco=e.target.closest('button,a,input,select,summary')},true);
+function sena(e){
+  if(!e||e===document.body) return '';
+  if(e.id) return '#'+CSS.escape(e.id);
+  const d=[...e.attributes].filter(a=>a.name.indexOf('data-')===0);
+  return d.length?e.tagName.toLowerCase()+d.map(a=>'['+a.name+'="'+CSS.escape(a.value)+'"]').join(''):'';
+}
+function enfoca(e){
+  if(!e) return;
+  if(!teclado){ /* con el dedo no hace falta dibujar el anillo */
+    e.classList.add('sin-anillo'); e.addEventListener('blur',()=>e.classList.remove('sin-anillo'),{once:true});}
+  e.focus({preventScroll:true});
+}
 function abrirHoja(){
   panelHoja.classList.remove('soltando'); panelHoja.style.transform='';
+  if(!hoja.classList.contains('on')) abrio=sena(toco);
   hoja.classList.add('on'); document.body.style.overflow='hidden';
+  fondo.inert=true; enfoca(document.getElementById('h-tit'));
 }
 function cerrarHoja(){
-  hoja.classList.remove('on'); document.body.style.overflow='';
+  const estaba=hoja.classList.contains('on');
+  hoja.classList.remove('on'); document.body.style.overflow=''; fondo.inert=false;
   panelHoja.classList.remove('soltando'); panelHoja.style.transform='';
   document.getElementById('h-cuerpo').scrollTop=0;
+  if(estaba) setTimeout(function(){ /* después de repintar */
+    if(hoja.classList.contains('on')) return;
+    const b=abrio&&fondo.querySelector(abrio);
+    enfoca(b&&b.getClientRects().length?b:fondo.querySelector('main'));},0);
 }
 hoja.querySelector('.velo').onclick=cerrarHoja;
 
@@ -1958,13 +2015,20 @@ function cabecera(o){
     c+='<div class="pasos">'+Array.from({length:o.total},(_,i)=>
       '<i class="'+(i<o.paso?'on':'')+'"></i>').join('')+'</div>';
     c+='<p class="h-paso">Paso '+o.paso+' de '+o.total+'</p>';}
-  c+='<h2>'+o.titulo+'</h2>';
+  c+='<h2 id="h-tit" tabindex="-1">'+o.titulo+'</h2>';
   if(o.texto) c+='<p>'+o.texto+'</p>';
   document.getElementById('h-cab').innerHTML=c;
 }
 function pie(html){const p=document.getElementById('h-pie'); p.hidden=!html; p.innerHTML=html||''}
 
+/* si cambia de pantalla, el foco va al título; si solo se repinta, se queda en lo que tocaste */
 function pintarHoja(){
+  const tit=()=>document.getElementById('h-tit'), antes=(tit()||{}).textContent,
+        s=sena(teclado?document.activeElement:toco);
+  pintaPantalla();
+  if(hoja.classList.contains('on')) enfoca(tit().textContent===antes&&s&&hoja.querySelector(s)||tit());
+}
+function pintaPantalla(){
   if(H.modo==='agregar')     return H.paso===1?pasoElegir():H.paso===2?pasoPlato():pasoManual();
   if(H.modo==='sustituir')   return pantallaSustituir();
   if(H.modo==='detalle')     return pantallaDetalle();
@@ -2059,7 +2123,7 @@ function pasoPlato(){
       +'</button><span class="cambiar">'+ico('cambiar')+'Cambiar</span></li>';}).join('')+'</ul>';
   c+='<p class="rotulo sep" style="margin-bottom:var(--e1)">Tamaño del plato</p>'
     +'<div class="porcion-sel">'+[[.5,'½'],[1,'1'],[1.5,'1½'],[2,'2']].map(x=>
-      '<button data-mult="'+x[0]+'" aria-selected="'+(H.mult===x[0])+'">'+x[1]+'</button>').join('')+'</div>'
+      '<button data-mult="'+x[0]+'" aria-pressed="'+(H.mult===x[0])+'">'+x[1]+'</button>').join('')+'</div>'
     +'<p class="instruccion" style="margin:var(--e1) 4px 0">Multiplica de una vez todas las cantidades.</p>';
   if(a0.nota) c+='<p class="consejo">'+ico('idea')+'<span>'+esc(a0.nota)+'</span></p>';
   if(props.length>1){
@@ -2153,19 +2217,19 @@ function pantallaEditar(){
     c+=desglose(t)+'<p class="instruccion" style="margin-top:var(--e2)">Total: <b>'+t.k+' kcal</b>. '
       +'Se recalcula solo cuando cambias algo.</p><hr class="sep-lin">';
   }
-  c+='<div class="campo"><label>Qué fue</label><input id="e-n" value="'+esc(r.descripcion)+'"></div>'
-    +'<div class="par"><div class="campo"><label>Calorías</label>'
+  c+='<div class="campo"><label for="e-n">Qué fue</label><input id="e-n" value="'+esc(r.descripcion)+'"></div>'
+    +'<div class="par"><div class="campo"><label for="e-k">Calorías</label>'
     +'<input id="e-k" inputmode="numeric" value="'+Math.round(num(r.kcal))+'"></div>'
-    +'<div class="campo"><label>Proteína (g)</label>'
+    +'<div class="campo"><label for="e-p">Proteína (g)</label>'
     +'<input id="e-p" inputmode="numeric" value="'+Math.round(num(r.proteina))+'"></div></div>'
-    +'<div class="par"><div class="campo"><label>Carbos (g)</label>'
+    +'<div class="par"><div class="campo"><label for="e-c">Carbos (g)</label>'
     +'<input id="e-c" inputmode="numeric" value="'+(r.carbos==null?'':Math.round(num(r.carbos)))+'"></div>'
-    +'<div class="campo"><label>Grasas (g)</label>'
+    +'<div class="campo"><label for="e-g">Grasas (g)</label>'
     +'<input id="e-g" inputmode="numeric" value="'+(r.grasas==null?'':Math.round(num(r.grasas)))+'"></div></div>'
-    +'<div class="campo"><label>Tiempo de comida</label><select id="e-t">'
+    +'<div class="campo"><label for="e-t">Tiempo de comida</label><select id="e-t">'
     +TIEMPOS.map(T=>'<option value="'+T.id+'"'+(T.id===r.tiempo?' selected':'')+'>'+T.nom+'</option>').join('')
     +'</select></div>'
-    +'<div class="campo"><label>Estado</label><select id="e-s">'
+    +'<div class="campo"><label for="e-s">Estado</label><select id="e-s">'
     +'<option value="comido"'+(r.estado==='comido'?' selected':'')+'>Ya me lo comí</option>'
     +'<option value="planeado"'+(r.estado==='planeado'?' selected':'')+'>Solo planeado</option>'
     +'</select></div>'
@@ -2212,12 +2276,12 @@ function pasoManual(){
   cabecera({atras:'Volver',titulo:'Otra cosa',
     texto:'Si no sabes los valores, pon un número aproximado. Equivocarte por 50 kcal no cambia nada.'});
   document.getElementById('h-cuerpo').innerHTML=
-    '<div class="campo"><label>Qué comiste</label>'
+    '<div class="campo"><label for="m-n">Qué comiste</label>'
     +'<input id="m-n" placeholder="Pozole en casa de mi tía" autocomplete="off"></div>'
-    +'<div class="campo"><label>Calorías</label><input id="m-k" inputmode="numeric" placeholder="450"></div>'
-    +'<div class="tri"><div class="campo"><label>Prot (g)</label><input id="m-p" inputmode="numeric" placeholder="25"></div>'
-    +'<div class="campo"><label>Carbos</label><input id="m-c" inputmode="numeric" placeholder="40"></div>'
-    +'<div class="campo"><label>Grasas</label><input id="m-g" inputmode="numeric" placeholder="15"></div></div>';
+    +'<div class="campo"><label for="m-k">Calorías</label><input id="m-k" inputmode="numeric" placeholder="450"></div>'
+    +'<div class="tri"><div class="campo"><label for="m-p">Prot (g)</label><input id="m-p" inputmode="numeric" placeholder="25"></div>'
+    +'<div class="campo"><label for="m-c">Carbos</label><input id="m-c" inputmode="numeric" placeholder="40"></div>'
+    +'<div class="campo"><label for="m-g">Grasas</label><input id="m-g" inputmode="numeric" placeholder="15"></div></div>';
   pie('<button class="btn" data-manual-ok="1">Agregarlo</button>');
   Borrador.conectar('manual',document.getElementById('h-cuerpo'));
 }
@@ -2232,7 +2296,7 @@ function pantallaPeso(){
   cabecera({titulo:'Peso de hoy',
     texto:'Pésate al despertar. Lo que cuenta es el <b>promedio de la semana</b>: un día puede variar 1 o 2 kg por agua y sal.'});
   document.getElementById('h-cuerpo').innerHTML=
-    '<div class="campo"><label>Peso (kg)</label>'
+    '<div class="campo"><label for="p-kg">Peso (kg)</label>'
     +'<input id="p-kg" inputmode="decimal" value="'+num(E.perfil.peso)+'"></div>'
     +(prom?'<div class="dato"><span class="k">Promedio de los últimos 7 días</span><span class="v num">'+f1(prom)+' kg</span></div>':'')
     +(reg.length?'<p class="rotulo sep">Últimos registros</p>'+reg.slice(0,6).map(r=>
@@ -2272,31 +2336,31 @@ function pantallaAjustes(){
       +'<div class="dato"><span class="k">Grasas</span><span class="v num">'+M.gra+' g</span></div>'
       +'<p class="instruccion" style="margin:var(--e3) 0 var(--e5)">A este ritmo, de '+num(p.peso)+' a '+num(p.peso_meta)
       +' kg te toma unos <b>'+Math.max(1,Math.round((num(p.peso)-num(p.peso_meta))/(num(p.ritmo,550)*7/7700)/4.3))+' meses</b>.</p>'
-      +'<div class="par"><div class="campo"><label>Peso hoy (kg)</label>'
+      +'<div class="par"><div class="campo"><label for="a-peso">Peso hoy (kg)</label>'
       +'<input id="a-peso" inputmode="decimal" value="'+num(p.peso)+'"></div>'
-      +'<div class="campo"><label>Peso meta</label>'
+      +'<div class="campo"><label for="a-meta">Peso meta</label>'
       +'<input id="a-meta" inputmode="decimal" value="'+num(p.peso_meta)+'"></div></div>'
-      +'<div class="campo"><label>Peso con el que empezaste</label>'
+      +'<div class="campo"><label for="a-ini">Peso con el que empezaste</label>'
       +'<input id="a-ini" inputmode="decimal" value="'+f1(pesoInicial())+'">'
       +'<small>Es el punto de partida de la barra de avance en Hoy.</small></div>'
-      +'<div class="par"><div class="campo"><label>Edad</label>'
+      +'<div class="par"><div class="campo"><label for="a-edad">Edad</label>'
       +'<input id="a-edad" inputmode="numeric" value="'+num(p.edad)+'"></div>'
-      +'<div class="campo"><label>Estatura (cm)</label>'
+      +'<div class="campo"><label for="a-est">Estatura (cm)</label>'
       +'<input id="a-est" inputmode="numeric" value="'+num(p.estatura)+'"></div></div>'
-      +'<div class="campo"><label>Actividad</label><select id="a-act">'
+      +'<div class="campo"><label for="a-act">Actividad</label><select id="a-act">'
       +[[1.2,'Sedentario, casi nada'],[1.3,'Camino todos los días'],
         [1.45,'Camino y hago fuerza 3 veces'],[1.6,'Entreno casi diario']]
         .map(x=>'<option value="'+x[0]+'"'+(num(p.actividad)===x[0]?' selected':'')+'>'+x[1]+'</option>').join('')
       +'</select></div>'
-      +'<div class="campo"><label>Ritmo</label><select id="a-rit">'
+      +'<div class="campo"><label for="a-rit">Ritmo</label><select id="a-rit">'
       +[[400,'Suave · 0.4 kg por semana'],[550,'Normal · 0.55 kg por semana'],
         [700,'Fuerte · 0.7 kg por semana']]
         .map(x=>'<option value="'+x[0]+'"'+(num(p.ritmo)===x[0]?' selected':'')+'>'+x[1]+'</option>').join('')
       +'</select></div>'
-      +'<div class="campo"><label>Proteína por kilo de peso meta</label>'
+      +'<div class="campo"><label for="a-ppk">Proteína por kilo de peso meta</label>'
       +'<input id="a-ppk" inputmode="decimal" value="'+num(p.prot_por_kg)+'">'
       +'<small>De 1.6 a 2.0 g/kg es el rango que conserva músculo mientras bajas de peso.</small></div>'
-      +'<div class="campo"><label>Grasas como % de las calorías</label>'
+      +'<div class="campo"><label for="a-pg">Grasas como % de las calorías</label>'
       +'<input id="a-pg" inputmode="numeric" value="'+num(p.pct_grasa)+'">'
       +'<small>El resto de las calorías queda como carbohidratos.</small></div>';
     pie('<button class="btn" data-datos-ok="1">Guardar mis datos</button>'); return;}
@@ -2306,7 +2370,7 @@ function pantallaAjustes(){
     cabecera({atras:'Ajustes',titulo:'Conexión con mi hoja',
       texto:'Puedes usar la app sin internet: todo se guarda en el teléfono y se sube cuando vuelve la señal.'});
     document.getElementById('h-cuerpo').innerHTML=
-      '<div class="campo"><label>Enlace de la aplicación web</label>'
+      '<div class="campo"><label for="a-url">Enlace de la aplicación web</label>'
       +'<input id="a-url" value="'+esc(URL_BD)+'" placeholder="https://script.google.com/.../exec" autocomplete="off">'
       +'<small>Es el que te da Apps Script al implementar. Termina en /exec.</small></div>'
       +'<button class="btn texto" id="a-probar" style="margin-bottom:var(--e5)">Probar el enlace</button>'
@@ -2349,7 +2413,7 @@ hoja.addEventListener('click',function(e){
       guardar();cerrarHoja();pintar();aviso(may(a.nombre)+' · '+Math.round(num(a.kcal))+' kcal');return}
     const i=H.sel.indexOf(n);
     if(i>=0) H.sel.splice(i,1); else H.sel.push(n);
-    H.idx=0; H.items=null; H.idxUsado=-1; return pasoElegir();}
+    H.idx=0; H.items=null; H.idxUsado=-1; return pintarHoja();}
   if(b=g('[data-fav]')){
     const f=E.favoritos.find(x=>x.uid===b.getAttribute('data-fav')); if(!f) return;
     f.veces=num(f.veces)+1; encolar(opFavorito(f));
@@ -2366,8 +2430,8 @@ hoja.addEventListener('click',function(e){
     return irA(d)}
 
   /* paso 2 */
-  if(g('[data-otra]')){H.idx++;H.items=null;return pasoPlato()}
-  if(b=g('[data-mult]')){aplicarMult(num(b.getAttribute('data-mult'),1));return pasoPlato()}
+  if(g('[data-otra]')){H.idx++;H.items=null;return pintarHoja()}
+  if(b=g('[data-mult]')){aplicarMult(num(b.getAttribute('data-mult'),1));return pintarHoja()}
   if(b=g('[data-sust]')) return abrirSustituir('plato',+b.getAttribute('data-sust'));
   if(g('[data-poner]')){
     const t=totalItems(H.items);
@@ -2715,6 +2779,7 @@ function irA(v){
 
 /* ================= ARRANQUE ================= */
 function pintar(){
+  const a=document.activeElement, s=!teclado&&a.matches('input,select')?'':sena(a);
   pintarRacha();
   if(vista==='dia'){ pintarTira(); pintarMarcador(); pintarDia(); pintarPeso(); }
   else if(vista==='armar') pintarArmar();
@@ -2723,6 +2788,9 @@ function pintar(){
   else if(vista==='guia') pintarGuia();
   pintarBarraArm();
   punto();
+  /* si el botón enfocado se volvió a crear, el teclado y el lector de pantalla siguen ahí.
+     Con el dedo no se regresa a un campo: en el iPhone volvería a salir el teclado */
+  if(s&&document.activeElement===document.body) enfoca(fondo.querySelector(s));
 }
 document.getElementById('logo-cab').innerHTML=LOGO;
 document.getElementById('ico-ajustes').innerHTML=ico('ajustes');
