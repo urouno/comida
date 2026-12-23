@@ -4,6 +4,9 @@
    el teléfono se traiga la versión nueva. */
 
 const VERSION = 'buenplato-v7';
+// Todas las apps de urouno.github.io comparten el mismo espacio para sus copias.
+// Aquí solo se borran las de esta app, también las de cuando se llamaba de otra forma.
+const MIAS = /^(buenplato|alimentacion|mi-dia)-/;
 const ARCHIVOS = [
   './',
   './index.html',
@@ -26,7 +29,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(ks => Promise.all(ks.filter(k => MIAS.test(k) && k !== VERSION).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
