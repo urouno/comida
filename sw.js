@@ -3,7 +3,7 @@
    Si cambias index.html, súbele el número a VERSION para que
    el teléfono se traiga la versión nueva. */
 
-const VERSION = 'buenplato-v5';
+const VERSION = 'buenplato-v6';
 const ARCHIVOS = [
   './',
   './index.html',

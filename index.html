@@ -157,6 +157,8 @@ main.con-barra{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
 .macro .tr i{display:block;height:100%;border-radius:3px;transition:width .4s ease}
 .macro .cf{display:flex;justify-content:space-between;font-size:12px;color:var(--suave);margin-top:6px}
 .macro .cf b{color:var(--texto);font-weight:700}
+/* en el teléfono el % va debajo del nombre: en un solo renglón, los tres bloques se salían de la tarjeta */
+@media (max-width:440px){.macro .et{flex-direction:column;align-items:flex-start;gap:1px}.macro .et em{padding-left:13px}.macro .cf{flex-wrap:wrap}}
 .pista-txt{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px;border-radius:var(--r1);
   background:var(--verde-tt);font-size:13px;line-height:1.45;color:var(--verde-i)}
 .pista-txt svg{width:18px;height:18px;color:var(--verde);margin-top:1px}
@@ -611,9 +613,11 @@ nav button.centro svg{width:24px;height:24px}
 #aviso{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));
   transform:translate(-50%,8px);background:var(--texto);color:#fff;font-size:13px;
   font-weight:600;padding:12px 20px;border-radius:999px;z-index:80;opacity:0;pointer-events:none;
-  transition:opacity .18s ease,transform .18s ease;max-width:320px;text-align:center;box-shadow:0 10px 30px -10px rgba(15,23,42,.5)}
+  transition:opacity .18s ease,transform .18s ease;width:max-content;max-width:min(320px,calc(100vw - 32px));text-align:center;box-shadow:0 10px 30px -10px rgba(15,23,42,.5)}
 #aviso.on{opacity:1;transform:translate(-50%,0)}
-#aviso.bot{width:max-content;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:4px;padding:4px 6px 4px 20px;pointer-events:auto;text-align:left}
+#aviso.bot{max-width:calc(100vw - 32px);display:flex;align-items:center;gap:4px;padding:4px 6px 4px 20px;text-align:left}
+#aviso.on.bot{pointer-events:auto}
+#aviso:not(.on) button{visibility:hidden;transition:visibility 0s .18s}
 #aviso button{flex:none;min-height:44px;padding:0 12px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 body.con-barra #aviso{bottom:calc(220px + env(safe-area-inset-bottom))}
 
@@ -1101,7 +1105,9 @@ async function sincronizar(forzar){
       const res=await fetch(URL_BD,{method:'POST',redirect:'follow',
         headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ops:lote})});
       const j=await res.json();
-      if(j.ok){const ok={};(j.aplicadas||[]).forEach(u=>ok[u]=1);COLA=COLA.filter(o=>!ok[o.uid])}
+      if(j.ok){const ok={};(j.aplicadas||[]).forEach(u=>ok[u]=1);
+        /* solo sale de la fila lo que se mandó; lo que cambiaste mientras subía (p. ej. «Deshacer») se manda después */
+        COLA=COLA.filter(o=>!(ok[o.uid]&&lote.includes(o)))}
       else mal='Tu hoja no aceptó los cambios';
     }
     if(forzar||!LS.get('ultima',0)||Date.now()-LS.get('ultima',0)>6e5){
@@ -2422,7 +2428,7 @@ hoja.addEventListener('click',function(e){
     const k=limpiaCant(document.getElementById('m-k').value);
     agregarSuelto(dia,H.T.id,n,k,limpiaCant(document.getElementById('m-p').value),
       limpiaCant(document.getElementById('m-c').value),limpiaCant(document.getElementById('m-g').value));
-    guardar();cerrarHoja();pintar();aviso('Agregado · '+Math.round(k)+' kcal');return}
+    Borrador.olvidar('manual');guardar();cerrarHoja();pintar();aviso('Agregado · '+Math.round(k)+' kcal');return}
 
   /* editar */
   if(b=g('[data-sust-reg]')) return abrirSustituir('reg',+b.getAttribute('data-sust-reg'));
@@ -2434,14 +2440,16 @@ hoja.addEventListener('click',function(e){
     cambiar(H.uid,{descripcion:nom,kcal:limpiaCant(v('e-k')),proteina:limpiaCant(v('e-p')),
       carbos:cv===''?null:limpiaCant(cv), grasas:gv===''?null:limpiaCant(gv),
       tiempo:v('e-t'),estado:v('e-s')});
-    guardar();cerrarHoja();pintar();aviso('Listo');return}
+    Borrador.olvidar('editar-'+H.uid);guardar();cerrarHoja();pintar();aviso('Listo');return}
   if(g('[data-quitar]')){
     const antes={...E.registro.find(r=>r.uid===H.uid)};
     cambiar(H.uid,{estado:'borrado'});
     E.registro=E.registro.filter(r=>r.uid!==H.uid);
     guardar();cerrarHoja();pintar();
-    aviso('Se quitó '+antes.descripcion.slice(0,28),'Deshacer',function(){
-      E.registro.push(antes);encolar(opRegistro(antes));guardar();pintar();aviso('Recuperado')});return}
+    aviso('Se quitó '+tituloTxt(antes.descripcion).slice(0,28),'Deshacer',function(){
+      /* si la hoja ya la trajo de vuelta, no se repite */
+      E.registro=E.registro.filter(r=>r.uid!==antes.uid).concat(antes);
+      encolar(opRegistro(antes));guardar();pintar();aviso('Recuperado')});return}
 
   /* ajustes */
   if(b=g('[data-sub]')){H.sub=b.getAttribute('data-sub');return pintarHoja()}
@@ -2472,7 +2480,18 @@ hoja.addEventListener('click',function(e){
     if(u&&!/^https:\/\/script\.google\.com\/.+\/exec$/.test(u)) return aviso('El enlace debe terminar en /exec');
     URL_BD=u; LS.set('url',URL_BD);
     punto(); sincronizar(true); H.sub='menu'; pintarHoja(); aviso('Enlace guardado');return}
-  if(g('#a-sync')){aviso('Sincronizando…');sincronizar(true).then(m=>{aviso(m?m+'. '+(COLA.length?'Tus cambios siguen guardados aquí.':'Inténtalo más tarde.'):'Listo: todo está en tu hoja');pintarHoja()});return}
+  if(g('#a-sync')){
+    if(!URL_BD) return aviso('Primero guarda el enlace de tu hoja');
+    if(sincronizando) return aviso('Ya se está sincronizando…');
+    aviso('Sincronizando…');
+    sincronizar(true).then(function(m){
+      const n=COLA.length, u=document.getElementById('a-url');
+      aviso(m?m+'. '+(n?'Tus cambios siguen guardados aquí.':'Inténtalo más tarde.')
+        :n?(n===1?'Quedó ':'Quedaron ')+sinSubir():'Listo: todo está en tu hoja');
+      /* solo si sigues en esta pantalla y no tocaste el enlace, para no borrar lo que estés escribiendo */
+      if(u&&u.value.trim()===URL_BD) pintarHoja();
+    });
+    return}
   if(g('#a-probar')){
     const u=document.getElementById('a-url').value.trim(), btn=document.getElementById('a-probar');
     if(!/\/exec$/.test(u)){btn.textContent='El enlace debe terminar en /exec';return}
@@ -2668,6 +2687,7 @@ document.getElementById('ant').onclick=function(){dia=suma(dia,-7);pintar()};
 document.getElementById('sig').onclick=function(){const n=suma(dia,7),l=LIMITE();dia=n>l?l:n;pintar()};
 document.getElementById('fecha').onclick=function(){dia=hoy;pintar()};
 document.getElementById('b-ajustes').onclick=abrirAjustes;
+document.getElementById('sin-subir').onclick=abrirAjustes;
 document.getElementById('b-volver').onclick=function(){irA(vistaAntes&&vistaAntes!=='alimentos'?vistaAntes:'armar')};
 
 const NAV=[['dia','calendario','Diario'],['armar','armar','Armar'],['super','canasta','Súper'],['guia','libro','Guía']];
