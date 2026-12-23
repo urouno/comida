@@ -3,7 +3,7 @@
    Si cambias index.html, súbele el número a VERSION para que
    el teléfono se traiga la versión nueva. */
 
-const VERSION = 'buenplato-v7';
+const VERSION = 'buenplato-v8';
 // Todas las apps de urouno.github.io comparten el mismo espacio para sus copias.
 // Aquí solo se borran las de esta app, también las de cuando se llamaba de otra forma.
 const MIAS = /^(buenplato|alimentacion|mi-dia)-/;
@@ -11,6 +11,7 @@ const ARCHIVOS = [
   './',
   './index.html',
   './manifest.json',
+  './letra-jakarta.woff2',
   './icon-180.png',
   './icon-192.png',
   './icon-512.png',
@@ -45,7 +46,7 @@ self.addEventListener('fetch', e => {
   if (new URL(req.url).hostname.indexOf('google.com') !== -1) return;
 
   const esApp = req.mode === 'navigate';
-  const sirve = res => res.ok || res.type === 'opaque';   // «opaque»: la letra de Google, que no deja ver su estado
+  const sirve = res => res.ok;
 
   // Se pide a la red y se guarda lo que llegue bien, aunque ya se haya abierto la copia:
   // así la siguiente vez ya está la versión nueva.

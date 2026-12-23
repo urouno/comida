@@ -10,10 +10,11 @@
 <meta name="theme-color" content="#F6F8FB">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="letra-jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Plus Jakarta Sans, de Tokotype (licencia abierta SIL OFL 1.1: https://scripts.sil.org/OFL).
+   Va dentro de la app: sin internet se ve igual y no hay que esperar a Google */
+@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:fallback;src:url(letra-jakarta.woff2) format("woff2")}
 /* ============================================================
    BUEN PLATO · SISTEMA DE DISEÑO
    Verde esmeralda para lo que se toca y lo que va bien.
@@ -43,12 +44,15 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;background:var(--fondo)}
+html{-webkit-text-size-adjust:100%;background:var(--fondo);
+  /* lo que enfocas con el teclado, o la sección a la que te lleva un botón, queda entre el encabezado y la barra */
+  scroll-padding:calc(max(10px,env(safe-area-inset-top)) + 72px) 0 calc(88px + env(safe-area-inset-bottom))}
+html:has(.con-barra){scroll-padding-bottom:calc(204px + env(safe-area-inset-bottom))}
 body{font-family:var(--tipo);font-size:var(--cuerpo);color:var(--texto);
-  background:var(--fondo);min-height:100vh;display:flex;justify-content:center;
+  background:var(--fondo);min-height:100vh;min-height:100dvh;display:flex;justify-content:center;
   overscroll-behavior-y:none;-webkit-font-smoothing:antialiased}
 .num{font-variant-numeric:tabular-nums}
-.app{width:100%;max-width:480px;min-height:100vh;display:flex;flex-direction:column;position:relative}
+.app{width:100%;max-width:480px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;position:relative}
 svg{flex:none}
 .ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
@@ -154,7 +158,7 @@ main.con-barra{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
 .macro .et i{width:8px;height:8px;border-radius:50%}
 .macro .et em{font-style:normal;font-size:12px;color:var(--suave);font-weight:600}
 .macro .tr{height:6px;background:var(--linea);border-radius:3px;overflow:hidden}
-.macro .tr i{display:block;height:100%;border-radius:3px;transition:width .4s ease}
+.macro .tr i{display:block;height:100%;border-radius:3px;transition:transform .4s ease}
 .macro .cf{display:flex;justify-content:space-between;font-size:12px;color:var(--suave);margin-top:6px}
 .macro .cf b{color:var(--texto);font-weight:700}
 /* en el teléfono el % va debajo del nombre: en un solo renglón, los tres bloques se salían de la tarjeta */
@@ -236,7 +240,7 @@ main.con-barra{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
 .peso-fila .col:first-child{background:var(--verde-tt)}
 .peso-fila .col:first-child b{color:var(--verde-i);font-size:24px}
 .avance{height:8px;background:var(--linea);border-radius:4px;overflow:hidden;margin:12px 0 8px}
-.avance i{display:block;height:100%;background:linear-gradient(90deg,var(--verd),var(--verde));border-radius:4px;transition:width .4s}
+.avance i{display:block;height:100%;background:linear-gradient(90deg,var(--verd),var(--verde));border-radius:4px;transition:transform .4s}
 .pie-t{display:flex;justify-content:space-between;gap:var(--e2);font-size:12px;font-weight:600;color:var(--suave)}
 
 /* ---------- chips y segmentos ---------- */
@@ -255,7 +259,7 @@ main.con-barra{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
 .seg button{border:0;border-radius:999px;background:none;cursor:pointer;padding:0 8px;display:flex;align-items:center;
   justify-content:center;gap:6px;font-family:var(--tipo);font-size:14px;font-weight:600;color:var(--suave);min-height:44px}
 .seg button em{font-style:normal;font-size:12px;font-weight:700;background:rgba(100,116,139,.14);border-radius:999px;padding:2px 8px}
-.seg button[aria-selected=true]{background:var(--tarjeta);color:var(--verde-i);box-shadow:var(--sombra)}
+.seg button[aria-selected=true],.seg button[aria-pressed=true]{background:var(--tarjeta);color:var(--verde-i);box-shadow:var(--sombra)}
 .seg button[aria-selected=true] em{background:var(--verde-t);color:var(--verde-i)}
 
 /* ---------- buscador ---------- */
@@ -387,11 +391,12 @@ main.con-barra{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
 
 /* ---------- campos ---------- */
 .campo{margin-bottom:var(--e2)}
-.campo label{display:block;font-size:12px;font-weight:700;color:var(--suave);margin:0 0 6px 4px}
+.campo label,.campo .lbl{display:block;font-size:12px;font-weight:700;color:var(--suave);margin:0 0 6px 4px}
 .campo input,.campo select{width:100%;min-height:50px;padding:0 var(--e2);border:0;
   border-radius:var(--r2);background:var(--hundido);font-family:var(--tipo);font-size:16px;font-weight:500;
   color:var(--texto);-webkit-appearance:none;outline:0}
 .campo input:focus,.campo select:focus{box-shadow:0 0 0 2px var(--verde)}
+.campo .seg{margin:0}
 .campo small{display:block;font-size:12px;color:var(--suave);margin:6px 4px 0;line-height:1.45}
 .par{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tri{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
@@ -553,7 +558,7 @@ main.con-barra{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
 .g-avance .ga-t b{display:block;font-size:14px;font-weight:700}
 .g-avance .ga-t span{display:block;font-size:12px;color:var(--suave)}
 .g-avance .ga-b{width:84px;height:8px;background:var(--linea);border-radius:4px;overflow:hidden;flex:none}
-.g-avance .ga-b i{display:block;height:100%;background:var(--verde);border-radius:4px;transition:width .4s}
+.g-avance .ga-b i{display:block;height:100%;background:var(--verde);border-radius:4px;transition:transform .4s}
 .g-avance em{font-style:normal;font-size:12px;font-weight:800;color:var(--verde-i);flex:none}
 .leccion{background:var(--tarjeta);border-radius:var(--r3);margin-bottom:12px;box-shadow:var(--sombra);border:var(--borde-t);overflow:hidden}
 .leccion summary{list-style:none;cursor:pointer;padding:var(--e2);display:block}
@@ -640,6 +645,14 @@ body.con-barra #aviso{bottom:calc(220px + env(safe-area-inset-bottom))}
 
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
 #h-tit:focus,main:focus,.sin-anillo:focus-visible{outline:none}
+/* teléfonos muy angostos: lo que no cabe a lo ancho pasa a renglones */
+@media (max-width:359px){
+  .anillo-caja{flex-direction:column;align-items:stretch;gap:12px}
+  .anillo{align-self:center}
+  .leyenda-p,.grupos{grid-template-columns:1fr}
+  .leyenda-p button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+  .leyenda-p button span{margin-top:0;text-align:right}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (min-width:520px){body{padding:0}}
 </style>
@@ -1322,6 +1335,7 @@ function registrarPeso(kg){
   E.peso.push({fecha:hoy,kg:kg,nota:''});
   encolar({tipo:'peso',uid:'peso-'+hoy,fecha:hoy,kg:kg,nota:''});
 }
+const llena=p=>'transform:translateX('+(Math.max(0,Math.min(100,p))-100)+'%)';   /* cuánto se llena una barra */
 function pintarPeso(){
   const c=document.getElementById('peso-card');
   if(dia!==hoy){c.innerHTML='';return}
@@ -1334,7 +1348,7 @@ function pintarPeso(){
     +'<div class="peso-fila"><div class="col"><span>Actual</span><b class="num">'+f1(act)+'</b></div>'
     +'<div class="col"><span>Inicio</span><b class="num">'+f1(ini)+'</b></div>'
     +'<div class="col"><span>Meta</span><b class="num">'+f1(meta)+'</b></div></div>'
-    +'<div class="avance"><i style="width:'+pct+'%"></i></div>'
+    +'<div class="avance"><i style="'+llena(pct)+'"></i></div>'
     +'<div class="pie-t"><span class="num">'
     +(hecho>0.05?'Llevas −'+f1(hecho)+' kg':hecho<-0.05?'+'+f1(-hecho)+' kg desde el inicio':'Apenas empiezas')
     +'</span><span class="num">'+(falta>0?'Faltan '+f1(falta)+' kg':'¡Meta cumplida!')+'</span></div></button>';
@@ -1436,7 +1450,7 @@ function pintarMarcador(){
     [['Proteína',p,M.prot,'prot'],['Carbos',c,M.car,'carb'],['Grasas',g,M.gra,'gras']].map(x=>
       '<div class="macro"><div class="et"><span><i style="background:'+COL[x[3]][0]+'"></i>'+x[0]+'</span>'
       +'<em class="num">'+(x[2]?Math.round(x[1]/x[2]*100):0)+'%</em></div>'
-      +'<div class="tr"><i style="width:'+Math.min(100,x[2]?x[1]/x[2]*100:0)+'%;background:'+COL[x[3]][0]+'"></i></div>'
+      +'<div class="tr"><i style="'+llena(x[2]?x[1]/x[2]*100:0)+';background:'+COL[x[3]][0]+'"></i></div>'
       +'<div class="cf num"><b>'+Math.round(x[1])+' g</b><span>/ '+x[2]+' g</span></div></div>').join('');
   document.getElementById('pista').innerHTML=ico('idea')+'<span>'+instruccion(t,M,futuro)+'</span>';
   const sT=siguienteTiempo();
@@ -1514,7 +1528,7 @@ function svgPlato(items){
   const sec=(f,d,lx,ly,txt)=>{
     const si=C.hay[f], c=COL[f];
     return '<path class="sector" data-fam="'+f+'" d="'+d+'" fill="'+(si?c[0]:c[1])+'" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>'
-      +'<text x="'+lx+'" y="'+ly+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+(si?'#fff':c[2])+'" pointer-events="none" font-family="inherit">'+txt+'</text>';
+      +'<text x="'+lx+'" y="'+ly+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+(si?'var(--texto)':c[2])+'" pointer-events="none" font-family="inherit">'+txt+'</text>';
   };
   return '<svg class="platosvg" viewBox="0 0 240 240" role="img" aria-label="Composición del plato">'
     +'<circle cx="120" cy="120" r="117" fill="var(--hundido2)"/>'
@@ -1550,6 +1564,7 @@ function pasoCant(a){
   if(u==='g'||u==='ml') return num(a.cantidad,100)>=100?25:10;
   return 0.5;
 }
+const cantArm=v=>Math.round(num(v)*10)/10;
 function filaArm(x,i){
   const a=buscar(x[0])||{}, nu=nutre(x[0],x[1]), f=famDe(a), c=COL[f];
   return '<div class="ing-card"><div class="ing-f1">'
@@ -1559,14 +1574,23 @@ function filaArm(x,i){
     +'<div class="ing-acc"><button data-sust-arm="'+i+'" aria-label="Cambiar por otro">'+ico('cambiar')+'</button>'
     +'<button data-quitar-arm="'+i+'" aria-label="Quitar">'+ico('basura')+'</button></div></div>'
     +'<div class="ing-f2"><div class="cant"><button data-paso="'+i+'" data-dir="-1" aria-label="Menos">'+ico('menos')+'</button>'
-    +'<input inputmode="decimal" data-cant-arm="'+i+'" value="'+(Math.round(num(x[1])*10)/10)+'" aria-label="Cantidad">'
+    +'<input inputmode="decimal" data-cant-arm="'+i+'" value="'+cantArm(x[1])+'" aria-label="Cantidad">'
     +'<em>'+esc(a.unidad||'')+'</em>'
     +'<button data-paso="'+i+'" data-dir="1" aria-label="Más">'+ico('mas')+'</button></div>'
     +'<div class="ing-kc num" id="arm-kc-'+i+'"><b>'+Math.round(nu.k)+'</b> kcal</div></div>'
     +'<div style="padding-left:56px" id="arm-mc-'+i+'">'+mchips(nu.p,nu.c,nu.g)+'</div></div>';
 }
+function armSug(){   /* qué agregar para llegar al objetivo; se actualiza mientras escribes */
+  const t=totalItems(ARM.arm), falta=armObj()-t.k;
+  const sug=ARM.arm.length&&falta>60?sugerencias(falta,t,metas(),armT()):[];
+  return !sug.length?'':'<p class="rotulo sep">Para cerrar la brecha</p><div class="lista">'+sug.map(s=>
+    '<button class="op caja-f" data-sug="'+esc(s.nombre)+'" data-cant="'+s.cant+'">'
+    +'<span class="nm"><b>'+may(s.nombre)+'</b><span>'+cantTexto(s.nombre,s.cant)+' · '+s.razon+'</span></span>'
+    +'<span class="kc"><b class="num">'+s.k+' kcal</b><span class="num">'+s.p+' g prot</span></span>'
+    +'<span class="mas">'+ico('mas')+'</span></button>').join('')+'</div>';
+}
 function pintarArmar(){
-  const T=armT(), M=metas(), t=totalItems(ARM.arm), obj=armObj();
+  const T=armT(), obj=armObj();
   let c='<div class="chips" role="tablist">'+TIEMPOS.map(x=>
     '<button data-arm-t="'+x.id+'" aria-selected="'+(x.id===T.id)+'">'+ico(T_EST[x.id][0])+x.nom
     +'</button>').join('')+'</div>';
@@ -1577,15 +1601,7 @@ function pintarArmar(){
   c+='<div class="sec-tit"><h2>Ingredientes en el plato</h2><span class="conteo num">'+ARM.arm.length+'</span></div>';
   if(ARM.arm.length){
     c+=ARM.arm.map(filaArm).join('');
-    const falta=obj-t.k;
-    if(falta>60){
-      const sug=sugerencias(falta,t,M,T);
-      if(sug.length) c+='<p class="rotulo sep">Para cerrar la brecha</p><div class="lista">'+sug.map(s=>
-        '<button class="op caja-f" data-sug="'+esc(s.nombre)+'" data-cant="'+s.cant+'">'
-        +'<span class="nm"><b>'+may(s.nombre)+'</b><span>'+cantTexto(s.nombre,s.cant)+' · '+s.razon+'</span></span>'
-        +'<span class="kc"><b class="num">'+s.k+' kcal</b><span class="num">'+s.p+' g prot</span></span>'
-        +'<span class="mas">'+ico('mas')+'</span></button>').join('')+'</div>';
-    }
+    c+='<div id="arm-sug">'+armSug()+'</div>';
   } else {
     c+='<div class="tarjeta vacio"><span class="v-ico">'+ico('armar')+'</span><b>Todavía no hay nada</b>'
       +'Busca abajo o toca una parte del plato. Los totales se actualizan solos.</div>';
@@ -1632,6 +1648,7 @@ function pintarBarraArm(){
 function refrescarArmVivo(){
   const v=document.getElementById('arm-vivo'); if(v) v.innerHTML=armVivo();
   const f=document.getElementById('arm-falta'); if(f) f.textContent=armFaltaTxt();
+  const g=document.getElementById('arm-sug'); if(g) g.innerHTML=armSug();
   pintarBarraArm(); guardarArm();
 }
 function sugerencias(falta,t,M,T){
@@ -1683,28 +1700,31 @@ function pintarAlimentos(){
         : '<div class="tarjeta vacio"><span class="v-ico">'+ico('no')+'</span><b>Todavía no hay nada</b>Agrega lo que no te gusta o no te cae bien.</div>');
     return;
   }
-  const q=textoAl.trim().toLowerCase();
-  let L=E.alimentos.filter(a=>a.nombre);
-  if(filtroAl) L=L.filter(a=>a.grupo===filtroAl);
-  if(q) L=L.filter(a=>sinAcento(a.nombre).indexOf(sinAcento(q))>=0
-                   ||sinAcento(a.ingredientes||'').indexOf(sinAcento(q))>=0);
   document.getElementById('alimentos').innerHTML=seg
     +'<div class="buscar blanco">'+ICO_LUPA+'<input id="q-al" aria-label="Buscar alimento o ingrediente" placeholder="Buscar alimento o ingrediente" '
     +'value="'+esc(textoAl)+'" autocomplete="off" autocorrect="off"></div>'
     +'<div class="chips">'+GRUPOS.map(x=>
       '<button data-grupo="'+x[0]+'" aria-selected="'+(filtroAl===x[0])+'">'+x[1]+'</button>').join('')+'</div>'
-    +'<div id="al-lista">'+listaAlimentos(L)+'</div>';
+    +'<div id="al-lista">'+listaAlimentos()+'</div>';
 }
-function listaAlimentos(L){
+const LOTE_AL=40;     /* el catálogo sale de 40 en 40; la búsqueda siempre ve todos */
+let verAl=LOTE_AL;
+function listaAlimentos(){
+  const q=sinAcento(textoAl.trim().toLowerCase());
+  let L=E.alimentos.filter(a=>a.nombre);
+  if(filtroAl) L=L.filter(a=>a.grupo===filtroAl);
+  if(q) L=L.filter(a=>sinAcento(a.nombre).indexOf(q)>=0||sinAcento(a.ingredientes||'').indexOf(q)>=0);
+  const faltan=L.length-verAl;
   return L.length? '<p class="rotulo">'+L.length+' alimento'+(L.length>1?'s':'')+'</p><div class="lista">'
-      +L.slice(0,120).map(a=>
+      +L.slice(0,verAl).map(a=>
         '<button class="op caja-f'+(esExcluido(a.nombre)?' floja':'')+'" data-ver="'+esc(a.nombre)+'">'
         +'<span class="nm"><b>'+may(a.nombre)+'</b><span>'+esc(a.porcion)
         +(esExcluido(a.nombre)?' · no te gusta':'')+'</span>'
         +(esExcluido(a.nombre)?'':mchips(a.proteina,a.carbos,a.grasas))+'</span>'
         +'<span class="kc"><b class="num">'+Math.round(num(a.kcal))+'</b><span>kcal</span></span>'
         +'<span class="ir">'+ICO_IR+'</span></button>').join('')+'</div>'
-      +(L.length>120?'<p class="instruccion" style="margin-top:var(--e2)">Se muestran los primeros 120. Afina la búsqueda.</p>':'')
+      +(faltan>0?'<button class="btn suave" id="al-mas" style="margin-top:var(--e2)">Ver '+Math.min(LOTE_AL,faltan)+' más</button>'
+        +'<p class="instruccion num" style="text-align:center;margin-top:var(--e1)">Se muestran '+verAl+' de '+L.length+'</p>':'')
     : '<div class="tarjeta vacio"><span class="v-ico">'+ICO_LUPA+'</span><b>Nada con ese nombre</b>Prueba con otra palabra o quita el filtro.</div>';
 }
 
@@ -1782,7 +1802,7 @@ function pintarSuper(){
     +'<span class="ceja verde">Lista de la semana</span>'
     +'<h2 class="num">'+(!L.length?'Tu lista está vacía':pend?pend+' cosa'+(pend>1?'s':'')+' por comprar':'¡Ya tienes todo!')+'</h2>'
     +'<p>Sale de lo que planeaste para los próximos 7 días, más lo que agregues a mano.</p></div></div>'
-    +(L.length?'<div class="avance"><i style="width:'+((L.length-pend)/L.length*100)+'%"></i></div>'
+    +(L.length?'<div class="avance"><i style="'+llena((L.length-pend)/L.length*100)+'"></i></div>'
       +'<div class="pie-t num" style="position:relative;z-index:1"><span>'+(L.length-pend)+' de '+L.length+' listos</span></div>':'')
     +(L.length?'<div class="dos"><button class="btn" id="s-compartir">'+ico('compartir')+'Compartir lista</button>'
     +'<button class="btn" id="limpiar">'+ico('reiniciar')+'Desmarcar todo</button></div>':'')+'</div>';
@@ -1896,7 +1916,7 @@ function pintarGuia(){
     +'<p>Sin dietas restrictivas ni básculas de cocina. Lo que funciona, aplicado a tu día.</p></div>'
     +'<div class="tarjeta g-avance"><span class="ga-ico">'+ico('libro')+'</span>'
     +'<div class="ga-t"><b>Tu avance</b><span class="num" id="g-cuenta">'+leidas+' de '+L.length+' lecciones leídas</span></div>'
-    +'<div class="ga-b"><i id="g-barra" style="width:'+(leidas/L.length*100)+'%"></i></div>'
+    +'<div class="ga-b"><i id="g-barra" style="'+llena(leidas/L.length*100)+'"></i></div>'
     +'<em class="num" id="g-pct">'+Math.round(leidas/L.length*100)+'%</em></div>'
     +'<div class="buscar blanco">'+ICO_LUPA+'<input id="g-q" aria-label="Buscar en la guía" placeholder="Buscar: proteína, avena, cintura…" value="'
     +esc(textoGuia)+'" autocomplete="off" autocorrect="off"></div>'
@@ -1937,18 +1957,31 @@ addEventListener('keydown',function(e){
   if(e.key==='Escape'&&hoja.classList.contains('on')){e.preventDefault();cerrarHoja()}
 },true);
 addEventListener('pointerdown',function(){teclado=false},true);
-addEventListener('click',function(e){toco=e.target.closest('button,a,input,select,summary')},true);
-function sena(e){
+const seVe=e=>e.getClientRects().length>0;
+addEventListener('click',function(e){
+  const t=toco=e.target.closest('button,a,input,select,summary'); if(!t) return;
+  const en=hoja.contains(t)?hoja:fondo, hay=s=>s?[...en.querySelectorAll(s)].filter(seVe):[], i=hay(sena(t,1)).indexOf(t);
+  /* Casi todos los botones repintan su pantalla. Cuando ya terminó: si el que tocaste se volvió a crear, el foco
+     pasa al nuevo; si ya no está (lo quitaste de la lista), al que quedó en su lugar; si te llevó a otra pantalla,
+     al inicio de esa pantalla */
+  setTimeout(function(){
+    const a=document.activeElement, h=hay(sena(t,1));
+    if((a!==t&&a!==document.body)||(t.isConnected&&seVe(t))||(!teclado&&t.matches('input,select'))) return;
+    if(en===hoja&&!hoja.classList.contains('on')) return;   /* de eso se encarga cerrarHoja */
+    const b=t.isConnected?null:hay(sena(t))[0]||h[Math.min(i,h.length-1)];
+    if(b) enfoca(b,true); else enfoca(en.querySelector('#h-tit,main'));},0);
+},true);
+function sena(e,tipo){   /* tipo: sin los valores, para encontrar a sus hermanos */
   if(!e||e===document.body) return '';
   if(e.id) return '#'+CSS.escape(e.id);
   const d=[...e.attributes].filter(a=>a.name.indexOf('data-')===0);
-  return d.length?e.tagName.toLowerCase()+d.map(a=>'['+a.name+'="'+CSS.escape(a.value)+'"]').join(''):'';
+  return d.length?e.tagName.toLowerCase()+d.map(a=>'['+a.name+(tipo?'':'="'+CSS.escape(a.value)+'"')+']').join(''):'';
 }
-function enfoca(e){
+function enfoca(e,sigue){   /* sigue: con teclado, si quedó fuera de la vista, la pantalla va hasta él */
   if(!e) return;
   if(!teclado){ /* con el dedo no hace falta dibujar el anillo */
     e.classList.add('sin-anillo'); e.addEventListener('blur',()=>e.classList.remove('sin-anillo'),{once:true});}
-  e.focus({preventScroll:true});
+  e.focus({preventScroll:!(sigue&&teclado)});
 }
 function abrirHoja(){
   panelHoja.classList.remove('soltando'); panelHoja.style.transform='';
@@ -2204,6 +2237,7 @@ function pantallaDetalle(){
 function abrirEditar(u){H={modo:'editar',uid:u}; pintarHoja(); abrirHoja()}
 function pantallaEditar(){
   const r=E.registro.find(x=>x.uid===H.uid); if(!r)return cerrarHoja();
+  const est=r.estado==='planeado'?'planeado':'comido';
   cabecera({titulo:'Ajustar',texto:'Si no comiste exactamente lo que planeaste, cámbialo aquí. Es lo normal.'});
   let c='';
   if(r.items&&r.items.length){
@@ -2229,10 +2263,10 @@ function pantallaEditar(){
     +'<div class="campo"><label for="e-t">Tiempo de comida</label><select id="e-t">'
     +TIEMPOS.map(T=>'<option value="'+T.id+'"'+(T.id===r.tiempo?' selected':'')+'>'+T.nom+'</option>').join('')
     +'</select></div>'
-    +'<div class="campo"><label for="e-s">Estado</label><select id="e-s">'
-    +'<option value="comido"'+(r.estado==='comido'?' selected':'')+'>Ya me lo comí</option>'
-    +'<option value="planeado"'+(r.estado==='planeado'?' selected':'')+'>Solo planeado</option>'
-    +'</select></div>'
+    +'<div class="campo"><span class="lbl" id="e-s-t">Estado</span><div class="seg" role="group" aria-labelledby="e-s-t">'
+    +[['comido','Ya me lo comí'],['planeado','Solo planeado']].map(x=>
+      '<button type="button" data-estado="'+x[0]+'" aria-pressed="'+(est===x[0])+'">'+x[1]+'</button>').join('')
+    +'</div><input type="hidden" id="e-s" value="'+est+'"></div>'
     +'<button class="btn peligro" data-quitar="1" style="margin-top:var(--e2)">'+ico('basura')+'Quitarlo del día</button>';
   document.getElementById('h-cuerpo').innerHTML=c;
   pie('<button class="btn" data-editar-ok="1">Guardar cambios</button>');
@@ -2393,8 +2427,16 @@ function pantallaAjustes(){
 
 
 /* ================= EVENTOS DE LA HOJA ================= */
+/* el estado se elige con dos botones y vive en un campo oculto; así el borrador también lo conserva */
+hoja.addEventListener('input',function(e){
+  if(e.target.id==='e-s') hoja.querySelectorAll('[data-estado]').forEach(b=>
+    b.setAttribute('aria-pressed',b.getAttribute('data-estado')===e.target.value));
+});
 hoja.addEventListener('click',function(e){
   const g=s=>e.target.closest(s); let b;
+  if(b=g('[data-estado]')){
+    const c=document.getElementById('e-s'); c.value=b.getAttribute('data-estado');
+    return c.dispatchEvent(new Event('input',{bubbles:true}))}
 
   if(g('[data-cerrar]')) return cerrarHoja();
   if(g('[data-atras]')){
@@ -2596,6 +2638,7 @@ vArmar.addEventListener('click',function(e){
     ARM.t=b.getAttribute('data-arm-t'); ARM.obj=0; guardarArm(); return pintarArmar()}
   if(b=e.target.closest('[data-fam]')){
     const f=b.getAttribute('data-fam'); ARM.grupo=f; ARM.q=''; guardarArm(); pintarArmar();
+    enfoca(vArmar.querySelector('[data-grupo-arm="'+f+'"]'),true);
     const ex=document.getElementById('arm-explorar'); if(ex) ex.scrollIntoView({behavior:'smooth',block:'start'});
     return}
   if(b=e.target.closest('[data-grupo-arm]')){
@@ -2606,8 +2649,9 @@ vArmar.addEventListener('click',function(e){
   if(b=e.target.closest('[data-ing-add]')){
     const n=b.getAttribute('data-ing-add'); agregarAlPlato(n); pintarArmar(); aviso(may(n)+' al plato'); return}
   if(b=e.target.closest('[data-sug]')){
-    const n=b.getAttribute('data-sug'); agregarAlPlato(n,num(b.getAttribute('data-cant'),1));
-    pintarArmar(); aviso(may(n)+' al plato'); return}
+    const n=b.getAttribute('data-sug'); agregarAlPlato(n,num(b.getAttribute('data-cant'),1)); pintarArmar();
+    enfoca(vArmar.querySelector('[data-sust-arm="'+(ARM.arm.length-1)+'"]'),true);   /* la sugerencia ya no está: a lo que agregaste */
+    aviso(may(n)+' al plato'); return}
   if(b=e.target.closest('[data-quitar-arm]')){
     const i=+b.getAttribute('data-quitar-arm'), n=ARM.arm[i]&&ARM.arm[i][0];
     ARM.arm.splice(i,1); guardarArm(); pintarArmar(); if(n) aviso(may(n)+' fuera del plato'); return}
@@ -2630,9 +2674,12 @@ vArmar.addEventListener('input',function(e){
     const mc=document.getElementById('arm-mc-'+i); if(mc) mc.innerHTML=mchips(nu.p,nu.c,nu.g);
     refrescarArmVivo(); return}
 });
-/* al salir del campo, repinta para refrescar las sugerencias */
+/* al salir del campo solo se acomoda lo escrito. Si se repintara, desaparecería el botón que vas a tocar
+   y ese primer toque se perdería */
 vArmar.addEventListener('change',function(e){
-  if(e.target.hasAttribute('data-cant-arm')||e.target.id==='arm-obj') pintarArmar();
+  const t=e.target, x=ARM.arm[t.getAttribute('data-cant-arm')];
+  if(t.id==='arm-obj') t.value=armObj();
+  else if(t.hasAttribute('data-cant-arm')&&x) t.value=cantArm(x[1]);
 });
 document.getElementById('barra-arm').addEventListener('click',function(e){
   const fav=e.target.closest('[data-fav-arm]');
@@ -2670,18 +2717,16 @@ document.getElementById('alimentos').addEventListener('click',function(e){
     const x=b.getAttribute('data-ex-quitar');
     guardarExcluidos(excluidos().filter(y=>y!==x)); pintarAlimentos(); aviso('Quitado'); return}
   if(b=e.target.closest('[data-grupo]')){filtroAl=b.getAttribute('data-grupo');
-    LS.set('filtro',filtroAl);return pintarAlimentos()}
+    verAl=LOTE_AL;LS.set('filtro',filtroAl);return pintarAlimentos()}
+  if(e.target.closest('#al-mas')){ /* sigues donde ibas: el foco pasa al primero de los nuevos */
+    const l=document.getElementById('al-lista'), i=verAl; verAl+=LOTE_AL; l.innerHTML=listaAlimentos();
+    return enfoca(l.querySelectorAll('[data-ver]')[i],true)}
   if(b=e.target.closest('[data-ver]')) return abrirDetalle(b.getAttribute('data-ver'));
 });
 document.getElementById('alimentos').addEventListener('input',function(e){
   if(e.target.id!=='q-al')return;
-  textoAl=e.target.value;
-  const q=textoAl.trim().toLowerCase();
-  let L=E.alimentos.filter(a=>a.nombre);
-  if(filtroAl) L=L.filter(a=>a.grupo===filtroAl);
-  if(q) L=L.filter(a=>sinAcento(a.nombre).indexOf(sinAcento(q))>=0
-                   ||sinAcento(a.ingredientes||'').indexOf(sinAcento(q))>=0);
-  document.getElementById('al-lista').innerHTML=listaAlimentos(L);
+  textoAl=e.target.value; verAl=LOTE_AL;
+  document.getElementById('al-lista').innerHTML=listaAlimentos();
 });
 
 /* ---------- súper ---------- */
@@ -2742,7 +2787,7 @@ vGuia.addEventListener('toggle',function(e){
   LEIDAS[id]=1; LS.set('leidas',LEIDAS); d.classList.add('vista-l');
   const L=lecciones(), n=L.filter(x=>LEIDAS[x.id]).length;
   document.getElementById('g-cuenta').textContent=n+' de '+L.length+' lecciones leídas';
-  document.getElementById('g-barra').style.width=(n/L.length*100)+'%';
+  document.getElementById('g-barra').style=llena(n/L.length*100);
   document.getElementById('g-pct').textContent=Math.round(n/L.length*100)+'%';
 },true);
 
@@ -2771,7 +2816,7 @@ function irA(v){
   Array.prototype.forEach.call(document.querySelectorAll('.vista'),
     s=>s.classList.toggle('on',s.id==='v-'+v));
   document.getElementById('sub-cab').textContent=SUB[v]||'';
-  const cat=v==='alimentos';
+  const cat=v==='alimentos'; if(cat) verAl=LOTE_AL;
   document.getElementById('b-volver').hidden=!cat;
   document.getElementById('logo-cab').hidden=cat;
   pintarNav(); pintar(); window.scrollTo({top:0});
